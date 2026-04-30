@@ -5,6 +5,7 @@
 
 #include <string>
 #include <tuple>
+#include <vector>
 
 class Level;
 
@@ -21,6 +22,10 @@ private:
 	void DisplayGameOver();
 	void DisplayLevelComplete();
 	void DisplayObjectIcon();
+	bool LoadLevelList(const std::string& fileName);
+	bool LoadNextLevel();
+	bool HasNextLevel() const;
+	void ResetLevelState();
 
 	std::tuple<int, int> CalculateMinutesSeconds(int timeSeconds);
 	std::string FormatTime(std::tuple<int, int> minutesSeconds);
@@ -32,6 +37,9 @@ private:
 	bool m_playerKilled;
 	Level* m_currentLevel;
 	Timer m_levelTimer;
+	std::vector<std::string> m_levelFiles;
+	int m_currentLevelNumber;
+	double m_nextLevelTimer;
 	bool m_playerHasObject;
 	bool m_playerIsFinished;
 
