@@ -153,6 +153,7 @@ void GameManager::EndLevel()
 void GameManager::EndGame()
 {
 	EndLevel();
+	std::vector<std::string>().swap(m_levelFiles);
 }
 
 void GameManager::HandleEvent(Event evt)

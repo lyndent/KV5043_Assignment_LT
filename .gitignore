@@ -361,3 +361,9 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Preserve bundled SDL2 libraries and dependencies
+!Hornet/lib/x64/
+!Hornet/lib/x64/**
+!Hornet/lib/x86/
+!Hornet/lib/x86/**

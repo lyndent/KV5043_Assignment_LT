@@ -49,6 +49,7 @@ public:
 	void AddComponentObject(GameObject* p_object);
 	void AddForce(const Vector2D& force);
 	void AddMass(double mass);
+	void StopThrustSound();
 
 	void SetHasObject(bool hasObject);
 	void AddDamage(double damage);

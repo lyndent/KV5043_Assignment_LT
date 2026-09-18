@@ -71,6 +71,25 @@ void Player::LoadProjectiles(double projectileLifeTime, Vector2D projectileOffse
 
 void Player::ProcessInput(double frameTime)
 {
+	const bool thrusting = m_fuel > 0 && HtKeyboard::instance.KeyPressed(SDL_SCANCODE_UP);
+
+	if (thrusting)
+	{
+		if (m_thrustSoundChannel < 0)
+		{
+			m_thrustSoundChannel = HtAudio::instance.Play(m_thrustSound, true);
+
+			if (m_thrustSoundChannel >= 0)
+			{
+				HtAudio::instance.SetChannelVolume(m_thrustSoundChannel, 1.0);
+			}
+		}
+	}
+	else
+	{
+		StopThrustSound();
+	}
+
 	if (m_fuel > 0)
 	{
 		Vector2D thrust;
@@ -92,35 +111,9 @@ void Player::ProcessInput(double frameTime)
 			//reduce the fuel
 			m_fuel -= THRUST_FUEL * m_mass;
 			GameManager::instance.SetPlayerFuel(static_cast<int>(m_fuel));
-			if (m_thrustSoundChannel < 0)
-			{
-				// Minor issue here with pausing
-				m_thrustSoundChannel = HtAudio::instance.Play(m_thrustSound, true);
-			}
-			if (m_thrustVolume < THRUST_VOLUME_THRESHOLD)
-			{
-				m_thrustVolume += THRUST_VOLUME_STEP * frameTime;
-				if (m_thrustVolume > THRUST_VOLUME_THRESHOLD) m_thrustVolume = THRUST_VOLUME_THRESHOLD;
-				HtAudio::instance.SetChannelVolume(m_thrustSoundChannel, m_thrustVolume / THRUST_VOLUME_THRESHOLD);
-			}
+			
 		}
-		else if (m_thrustSoundChannel >= 0)
-		{
-			// Minor issue here with pausing
-			if (m_thrustVolume > 0)
-			{
-				m_thrustVolume -= THRUST_VOLUME_STEP * frameTime;
-				HtAudio::instance.SetChannelVolume(m_thrustSoundChannel, m_thrustVolume / THRUST_VOLUME_THRESHOLD);
-				if (m_thrustVolume <= 0)
-				{
-					HtAudio::instance.SetChannelVolume(m_thrustSoundChannel, m_thrustVolume / THRUST_VOLUME_THRESHOLD);
-					HtAudio::instance.Stop(m_thrustSoundChannel);
-					HtAudio::instance.SetChannelVolume(m_thrustSoundChannel, THRUST_CHANNEL);
-					m_thrustVolume = 0;
-					m_thrustSoundChannel = -1;
-				}
-			}
-		}
+
 		AddForce(thrust);
 	}
 	
@@ -196,6 +189,17 @@ void Player::Thrusters(double frameTime, double power, Vector2D offset, double m
 		ObjectManager::instance.AddItem(thrusters);
 		m_thrusterDelay = THRUST_DELAY;  
 	}
+}
+
+void Player::StopThrustSound()
+{
+	if (m_thrustSoundChannel >= 0)
+	{
+		HtAudio::instance.Stop(m_thrustSoundChannel);
+		m_thrustSoundChannel = -1;
+	}
+
+	m_thrustVolume = 0;
 }
 
 
@@ -350,11 +354,7 @@ void Player::ProcessCollision(GameObject& other)
 		{
 			GameManager::instance.SetPlayerIsFinished(true);
 			Deactivate();
-			if (m_thrustSoundChannel >= 0)
-			{
-				HtAudio::instance.Stop(m_thrustSoundChannel);
-				HtAudio::instance.SetChannelVolume(m_thrustSoundChannel, 1);
-			}
+			StopThrustSound();
 		}
 		else
 		{
@@ -511,6 +511,7 @@ void Player::AddComponentObjects()
 
 Player::~Player()
 {
+	StopThrustSound();
 	for (GameObject* p_Object : m_componentObjects)
 	{
 		delete p_Object;

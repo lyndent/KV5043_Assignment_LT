@@ -57,4 +57,5 @@ void Game::EndOfGame()
 
 void Game::EndOfProgram()
 {
+    GameManager::instance.EndGame();
 }
