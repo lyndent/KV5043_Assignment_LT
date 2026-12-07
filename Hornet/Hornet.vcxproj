@@ -210,6 +210,7 @@
     <ClInclude Include="GameObjects\Tile.h" />
     <ClInclude Include="Layers\TileLayer.h" />
     <ClInclude Include="Engine\Timer.h" />
+    <ClInclude Include="src\Level.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

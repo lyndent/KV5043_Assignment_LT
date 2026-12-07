@@ -2,8 +2,9 @@ Generic Hornet App is built on the Hornet engine created by Chris Rook of Northu
 It uses SDL2, STL_image, STL_mixer and STL_ttf.
 Licence details, links and further information are available in the docs folder.
 
-Game program written by ** Insert name **
-a dopey idiot who is too lazy to update the credits page.
+Game program written by Martin Wonders
+
+Configuration System written by Lynden Taylor
 
 Images, fonts, sounds and music have been taken from the following sources.
 
